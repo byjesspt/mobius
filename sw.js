@@ -1,10 +1,10 @@
-const prefix='jess-mobius-'+self.registration.scope+'-', current=prefix+'27'
+const prefix='jess-mobius-'+self.registration.scope+'-', current=prefix+'27b'
 const files=['index.html','install.js','manifest.webmanifest','icon192.png','icon512.png','mask512.png','instrumento.js?v=25','motor20.js','contactos.js','timbres-1.js','timbres-2.js','timbres-3.js','cor-0.js','cor-1.js','cor-2.js']
 const root=self.registration.scope,paths=new Set(files.map(x=>new URL(x,root).href))
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const store=await caches.open(current)
  await Promise.all(files.map(async file=>{
-  const res=await fetch(file,{cache:'reload',redirect:'error'})
+  const res=await fetch(['index.html','install.js'].includes(file)?file+'?palette=27b':file,{cache:'reload',redirect:'error'})
   if(!res.ok||file!=='index.html'&&/text\/html/.test(res.headers.get('content-type')))throw Error(file)
   await store.put(file,res)
  }))

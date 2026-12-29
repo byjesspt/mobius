@@ -25,6 +25,6 @@
  }
  if('serviceWorker' in navigator&&window.isSecureContext&&window.top===window.self){
   offline.textContent='A preparar os sons para tocar sem Internet…'
-  navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>offline.textContent='Sons disponíveis sem Internet neste navegador.').catch(()=>offline.textContent='Não foi possível guardar os sons para utilização sem Internet.')
+  navigator.serviceWorker.register('./sw.js?palette=27b',{updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).then(()=>offline.textContent='Sons disponíveis sem Internet neste navegador.').catch(()=>offline.textContent='Não foi possível guardar os sons para utilização sem Internet.')
  }
 })()
