@@ -1,4 +1,4 @@
-const prefix='jess-mobius-'+self.registration.scope+'-', current=prefix+'26'
+const prefix='jess-mobius-'+self.registration.scope+'-', current=prefix+'27'
 const files=['index.html','install.js','manifest.webmanifest','icon192.png','icon512.png','mask512.png','instrumento.js?v=25','motor20.js','contactos.js','timbres-1.js','timbres-2.js','timbres-3.js','cor-0.js','cor-1.js','cor-2.js']
 const root=self.registration.scope,paths=new Set(files.map(x=>new URL(x,root).href))
 self.addEventListener('install',e=>e.waitUntil((async()=>{
@@ -8,6 +8,7 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
   if(!res.ok||file!=='index.html'&&/text\/html/.test(res.headers.get('content-type')))throw Error(file)
   await store.put(file,res)
  }))
+ await self.skipWaiting()
 })()))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
  for(const key of await caches.keys())if(key.startsWith(prefix)&&key!==current)await caches.delete(key)
