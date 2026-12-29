@@ -1,0 +1,7 @@
+{
+ "name":"MÖBIUS · Jess","short_name":"MÖBIUS","lang":"pt-PT",
+ "description":"Instrumento virtual de Jess para explorar cobre, vidro e pele.",
+ "scope":"./","id":"./","start_url":"./","display":"standalone",
+ "background_color":"#0a0b0d","theme_color":"#0a0b0d",
+ "icons":[{"src":"icon192.png","sizes":"192x192","type":"image/png"},{"src":"icon512.png","sizes":"512x512","type":"image/png"},{"src":"mask512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]
+}
