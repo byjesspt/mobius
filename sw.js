@@ -19,6 +19,7 @@ self.addEventListener('fetch',e=>{
  if(req.method!=='GET')return
  const url=new URL(req.url)
  if(req.mode==='navigate')url.search=''
+ if(url.href===root+'mobius-27.html'||url.href===root+'install.js?palette=27b')url.href=root+(url.pathname.endsWith('.html')?'index.html':'install.js')
  const key=url.href===root?root+'index.html':url.href
  if(paths.has(key))e.respondWith(caches.open(current).then(c=>c.match(key)).then(r=>r||fetch(req)))
 })

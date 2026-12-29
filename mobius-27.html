@@ -1,0 +1,210 @@
+<!doctype html><html lang="pt" style="color-scheme:only dark;background:#0a0b0d;color:#f8f6f2"><meta charset=utf-8><meta name="color-scheme" content="only dark"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MÖBIUS · Jess</title>
+<link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#0a0b0d"><link rel="apple-touch-icon" href="./icon192.png"><link rel="icon" href="./icon192.png"><script defer src="./install.js?palette=27b"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101112;color:#f6eee4;font:15px Arial,sans-serif}main{max-width:1070px;margin:auto;padding:20px 4vw}header,section,label,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}header{border-bottom:1px solid #373636;padding-bottom:15px}small,output,footer,b{font:12px monospace;letter-spacing:1px;color:#b9b6b1}b,output{color:#ffac73}button,select,a{font:inherit;color:inherit;background:#202123;border:1px solid #404041;border-radius:7px;padding:10px 14px;cursor:pointer;touch-action:manipulation}button:hover,select:hover{border-color:#ffac73}button:active,.on{background:#ffab70;color:#191311}h1{font-size:clamp(34px,6vw,62px);letter-spacing:-.05em;margin:0;font-weight:500}section{margin-top:16px}canvas{width:100%;height:clamp(240px,36vh,410px);touch-action:none;cursor:crosshair;display:block;background:radial-gradient(ellipse,#291e19,transparent 68%)}p{text-align:center;color:#c5bdb6;font-size:14px;margin:6px 0 20px}article,nav{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}input{width:100%;accent-color:#ffa96e;margin:13px 0}nav{grid-template-columns:repeat(8,1fr);gap:6px;margin:12px 0 20px}nav button{touch-action:none;padding:17px 0;font-size:20px;background:linear-gradient(#303133,#1e1f21);user-select:none}nav small{display:block;margin-top:12px}nav .on small{color:#241914}footer{border-top:1px solid #333;padding-top:14px;flex-wrap:wrap}a{color:#ffac73}#rec{color:#ffa181}#rec.on{color:black}summary{cursor:pointer}details{margin-top:18px;color:#ccc;line-height:1.55}
+@media(max-width:680px){article{grid-template-columns:1fr 1fr;gap:6px 18px}nav{grid-template-columns:repeat(4,1fr)}button,select,a{padding:10px 8px;font-size:14px}nav button{padding:10px}nav small{margin-top:4px}header small{font-size:10px}footer{letter-spacing:0}main{padding-top:12px}}
+canvas{height:clamp(195px,29vh,360px)}nav{display:block;position:relative;height:130px;touch-action:none;user-select:none;-webkit-user-select:none}
+nav button{position:absolute;top:0;padding:0 0 9px;display:flex;align-items:end;justify-content:center;height:100%;border-radius:0 0 5px 5px;background:linear-gradient(#bcb7b1,#f8f2e9 34%,#ded9d1);color:#403d39;font:12px monospace;border:1px solid #191a1c;box-shadow:inset 0 -4px #0002}
+nav button.black{background:linear-gradient(#141518,#2e2f32 85%,#141416);height:62%;z-index:1;box-shadow:0 4px 5px #0007,inset 0 -5px #08080b;color:#ccc}
+nav button.on{background:#ffad75;color:#222}
+#rangebar{flex-wrap:wrap}#rangebar button,#rangebar select{padding:9px 11px}#rangebar label{flex:1;min-width:145px}#rangebar input{min-width:60px;width:100%}#rangebar output{white-space:nowrap}button:disabled{opacity:.42}
+@media(max-width:600px){nav{height:113px}#rangebar label{order:5;flex-basis:100%}#rangebar{gap:4px}#note{font-size:11px}header small{letter-spacing:0}header{flex-wrap:wrap}h1{font-size:30px}}
+body{--a:#ffab75;--rgb:255,164,103;background:#0a0b0d;color:#f8f6f2}
+body[data-p="1"]{--a:#99e5ff;--rgb:130,209,255}body[data-p="2"]{--a:#efb6a1;--rgb:226,137,111}
+main{max-width:1160px;padding:14px 3.5vw}header{border:0;padding:0 0 12px}header small{letter-spacing:2px;display:flex;align-items:center;font-size:10px}header small:before{content:'∞';font:32px Georgia;color:var(--a);margin-right:12px}
+button,select,a{border-radius:8px;font-size:14px;background:#1a1b1e;border-color:#39393d}select{color:var(--a)}
+button:hover,select:hover{border-color:var(--a)}nav button.on,button:active,.on{background:var(--a);color:#161314}
+b,output,a,#note{color:var(--a)}
+#stage{position:relative;isolation:isolate;border:1px solid #343438;border-radius:16px;background:radial-gradient(ellipse at 50% 46%,rgba(var(--rgb),.115),transparent 66%),#111215;overflow:hidden}
+#stage:before{position:absolute;content:'';inset:0;pointer-events:none;background:radial-gradient(#ffffff24 .7px, transparent .9px) center/18px 18px;mask-image:linear-gradient(90deg,black,transparent 45%,transparent 55%,black);z-index:-1}
+#stage section{position:absolute;left:22px;right:22px;top:17px;margin:0;pointer-events:none}#stage select{pointer-events:auto}
+h1{font-size:clamp(28px,3.8vw,48px);font-weight:400;letter-spacing:-.055em}
+canvas{height:clamp(284px,38vh,420px);background:none}
+#info{margin:0;padding:0 10px 13px;color:#aca9a6;font-size:13px}
+#note{position:absolute;left:24px;bottom:43px;letter-spacing:.6px;font:14px monospace;pointer-events:none}
+#params{margin-top:14px;padding:16px 19px 8px;border:1px solid #2b2d31;border-radius:12px;background:#141518;gap:12px 30px}
+#params label{font-size:14px}input{accent-color:var(--a);cursor:pointer}#params input{height:19px;margin:8px 0}
+#rangebar{margin-top:10px;gap:12px}nav{height:clamp(100px,14vh,149px);margin:8px 0 14px}nav button{background:linear-gradient(#afaca8,#eeeae3 18%,#fcf9f2 79%,#e0dbd2)}
+nav button.black{background:linear-gradient(#111214,#252529 74%,#131315);border-bottom:5px solid #07080a}
+nav button.on{background:linear-gradient(#888,var(--a));box-shadow:inset 0 -3px rgba(0,0,0,.2)}
+footer{justify-content:flex-end;gap:18px;padding-top:8px}#status{margin-right:auto}details{font-size:14px;margin:8px 0 20px;color:#aaa}
+@media(max-width:820px){#stage section{position:static;padding:13px 15px 0}#note{position:static;display:block;text-align:center;margin:0 0 8px}canvas{height:clamp(194px,30vh,305px)}#params{gap:4px 16px;padding:12px 12px 3px}#rangebar{gap:5px}header small{letter-spacing:.6px}header small:before{font-size:23px;margin-right:6px}footer{gap:7px}#info{font-size:12px}#stage select{max-width:53%}}
+@media(max-width:480px){#status{width:100%}#status:empty{display:none}header small{font-size:9px}#rangebar button,#rangebar select{padding:9px 7px}footer{justify-content:space-between}#params label{font-size:13px}output{font-size:11px}}
+#stage #preset{max-width:none}
+@media(max-width:560px){#stage section{padding:10px;flex-wrap:wrap}#stage #preset{font-size:14px;padding:8px}}
+#cycle{position:absolute;right:24px;bottom:43px;pointer-events:none;color:var(--a);font:13px monospace}
+#cycle:not([hidden]){display:flex;align-items:center;gap:12px}
+#track{position:relative;width:96px;height:2px;background:#ffffff42}
+#track:after,#track:before{content:"";position:absolute;left:50%;top:-3px;height:8px;width:1px;background:var(--a)}
+#track:after{width:7px;height:7px;top:-2.5px;border-radius:50%;left:var(--pos,0%);transform:translateX(-50%)}
+@media(max-width:820px){#cycle{right:12px;bottom:88px}#track{width:54px}}
+@media(prefers-reduced-motion:reduce){#track{display:none}}
+#duo{display:grid;grid-template-columns:minmax(0,1fr) clamp(228px,24vw,292px);gap:12px}
+#matrix{border:1px solid #343438;border-radius:16px;padding:13px 15px 8px;background:linear-gradient(145deg,#191a1d,#101113);display:flex;flex-direction:column;justify-content:space-between}
+.mixTop,#weights{display:flex;align-items:center;justify-content:space-between;gap:4px}
+#matrix strong{font-size:15px;font-weight:500}#matrix button{padding:5px 8px;font-size:13px}
+#field{width:100%;height:clamp(160px,24vh,231px);cursor:crosshair;touch-action:none;user-select:none;display:block}
+#field:focus-visible{outline:1px solid var(--a);border-radius:8px}
+#weights button{flex:1;background:#ffffff06;font:13px monospace}#weights button:nth-child(1){color:#ffc297}#weights button:nth-child(2){color:#acdeff}#weights button:nth-child(3){color:#ffb5a7}
+.power{margin-top:11px;font-size:14px}.power input{margin:8px 0 2px}
+@media(min-width:821px){#stage canvas{height:clamp(300px,38vh,420px)}}
+@media(max-width:820px){#duo{grid-template-columns:minmax(0,1fr) 215px;gap:8px}#matrix{padding:10px}#matrix button{padding:5px}#stage canvas{height:clamp(188px,25vh,286px)}}
+@media(max-width:650px){#duo{display:block}#matrix{display:grid;grid-template-columns:48% 1fr;gap:5px 12px;margin-top:8px;align-items:center}#field{grid-column:1;grid-row:1/4;height:auto;max-height:144px}#matrix button{padding:5px 2px;font-size:12px}#centre{min-width:48px}.power{margin:0}.power label{font-size:12px;gap:2px}.power output{letter-spacing:0}#matrix strong{font-size:13px}#stage canvas{height:clamp(155px,22vh,210px)}}
+#params{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+#params>div{min-width:0}
+#params input{width:100%;min-width:0}
+nav button.respond::after{content:"";position:absolute;top:10%;left:50%;transform:translateX(-50%);width:7px;height:7px;border-radius:50%;background:white;box-shadow:0 0 0 2px #794221,0 0 10px 4px var(--a);pointer-events:none}
+@media(max-width:1020px){#params{grid-template-columns:1fr 1fr;gap:4px 16px}#params>div:last-child{grid-column:1/-1}}
+#granular{margin:9px 0 0;padding:10px 16px;border:1px solid #303136;background:#141518;border-radius:12px;color:#eee;font-size:14px}
+#granular summary{color:#eee;cursor:pointer}#grainLabel{float:right;color:var(--a);font:13px monospace}
+#grainControls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 28px;margin-top:18px}
+#grainControls input{width:100%;margin:12px 0 0}#granular p{font-size:13px;color:#c3bec0;margin:12px 0 3px}
+#recover{font-size:12px;padding:8px}footer{flex-wrap:wrap}
+@media(max-width:740px){#grainControls{grid-template-columns:1fr 1fr;gap:12px}#grainControls label{font-size:12px}}
+header{flex-wrap:wrap;gap:8px}header small{margin-right:auto}
+#studio{margin:16px 0;border-radius:15px;overflow:hidden;border:1px solid #353539;color:#f2efeb;background:#141518;font-size:14px;scroll-margin:12px}
+#studio [hidden],header [hidden]{display:none!important}
+.studioTitle,.line,.takeHead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.studioTitle,.takeHead{justify-content:space-between}
+.studioTitle{padding:18px 22px 14px}
+#studio h2,#studio h3{margin:0;font:500 19px Arial,sans-serif;letter-spacing:-.4px}
+#studio h3{font-size:15px;letter-spacing:0;margin-bottom:12px}
+#tempoText,#studio output,#takeInfo,#takeState,#midiState{font:13px monospace;color:var(--a);letter-spacing:0}
+.switches{display:grid;grid-template-columns:repeat(4,1fr);padding:0 12px;border-bottom:1px solid #343438}
+#studio .switches button{border:0;border-bottom:2px solid transparent;border-radius:0;color:#b9b9bf;background:transparent;padding:12px 3px}
+#studio .switches button[aria-pressed=true]{color:var(--a);border-color:var(--a);background:linear-gradient(transparent,rgba(var(--rgb),.07))}
+#studio button,#studio select,#studio a,#studio input:not([type=checkbox]){min-height:42px}
+#studio button:disabled{opacity:.52;cursor:default}
+#studio .accent,#waveHere{background:var(--a);color:#171717;border-color:transparent;font-weight:600}
+#studio button:focus-visible,#studio select:focus-visible,#studio input:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+#studio .page{padding:22px}
+#studio .split{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+#studio .split>div{min-width:0}
+#studio p,#transferHint{margin:10px 0 0;text-align:left;line-height:1.55;font:14px/1.5 Arial,sans-serif;color:#b9b9c0;letter-spacing:0}
+#studio input,#studio select{width:auto;min-width:0;margin:0}
+#studio select,#patchName{flex:1;background:#202125;border:1px solid #414145;border-radius:8px;color:#f1eeea;padding:10px;font-size:15px;max-width:100%}
+#patchName{cursor:text}
+#studio .step{display:flex;align-items:center;border:1px solid #414145;border-radius:9px;overflow:hidden}
+#studio .step button{border:0;border-radius:0;font-size:20px;padding:4px 14px}
+#studio .step span{font:11px monospace;margin:0 13px 0 2px;color:#b9b9c0}
+#studio #tempo{width:63px;font:21px monospace;padding:0 4px 0 9px;border:none;background:none;color:var(--a);cursor:text;text-align:center;appearance:textfield}
+#tempo::-webkit-inner-spin-button,#tempo::-webkit-outer-spin-button{appearance:none;margin:0}
+#feedback:not(:empty){margin-top:14px;color:var(--a)}
+#studio details{border-top:1px solid #323337;padding-top:13px;margin:17px 0 0;color:#c3c4c9}
+#studio summary{color:#e1dedb;font-size:14px}
+#studio details .line,#studio details label,#studio table{margin-top:14px}
+#studio label{justify-content:flex-start;font-size:15px;color:#eee}
+#studio input[type=checkbox]{width:19px;height:19px}
+#studio td,#studio th{text-align:left;vertical-align:top;padding:6px 12px 6px 0}
+#studio th{white-space:nowrap;color:var(--a)}
+#listen{margin:16px 0 0;padding:16px 0 0;border-top:1px solid #37383b}
+#listen audio{width:100%;height:40px;margin:14px 0}
+#listen a{display:inline-flex;align-items:center;text-decoration:none}
+#listen #transferHint:empty{display:none}
+#takeName{font:13px monospace;letter-spacing:0;overflow-wrap:anywhere}
+#backup button{margin:8px 0 0}
+#patchFile{display:none}
+#studio #recordHere.live,#rec.on{background:#ff938a;color:#161314}
+@media(max-width:890px){#studio .split{grid-template-columns:1fr;gap:22px}#studio .page{padding:18px}.studioTitle{padding:16px 18px 10px}}
+@media(max-width:630px){header small{flex-basis:100%}.switches{padding:0 3px;grid-template-columns:1fr 1.5fr 1.2fr .8fr}#studio .switches button{font-size:13px}#studio .page{padding:15px 12px}.studioTitle{padding:14px 12px 9px}#studio h2{font-size:16px}#tempoText{font-size:12px}#studio .line{gap:8px}#studio button,#studio a{padding:9px 10px}#studio #tempo{width:52px;padding:4px;font-size:18px}#studio .step span{margin-right:7px}#studio .step button{padding:4px 11px}#studio #patchName,#studio #patches{flex-basis:135px}#studio #beat{flex-basis:180px}#studio #tap{flex:1;white-space:nowrap}#studio h3{margin-bottom:9px}#takeInfo{font-size:12px}}
+#installApp{margin-left:auto;color:var(--a);font-size:14px;padding:10px 12px}#installApp[hidden]{display:none}
+#setupApp{background:#151619;color:#f5eee7;border:1px solid #49484a;border-radius:18px;width:min(92vw,410px);line-height:1.55;padding:24px}#setupApp::backdrop{background:#000a}#setupApp h2{margin:0}#setupApp output{display:block;color:var(--a);font-size:14px;margin:12px 0}#setupApp form{text-align:right}
+/* Shared palette for browser and standalone windows. */
+:root{color-scheme:dark;color-scheme:only dark;background:#0a0b0d;color:#f8f6f2}
+input[type=range]{background:transparent;color:var(--a)}
+select option{background:#1a1b1e;color:#f8f6f2}
+::selection{background:var(--a);color:#0a0b0d}
+</style>
+<main><header><small>JESS &nbsp; / &nbsp; IMPOSSIBLE INSTRUMENTS &nbsp; 01</small><button id="installApp">↓ Instalar</button><button id="rec">● Gravar</button><a hidden id="save" download="Mobius-Jess.wav">Transferir WAV</a><button hidden id="openStudio">Ouvir e guardar</button></header><dialog id="setupApp" aria-labelledby="setupTitle"><h2 id="setupTitle">Instalar MÖBIUS</h2><p></p><output>É necessária uma ligação à Internet para descarregar os sons.</output><form method="dialog"><button>Fechar</button></form></dialog><div id="duo"><div id="stage"><section><h1>MÖBIUS</h1><select aria-label="Timbre" id="preset"><option>Cobre suspenso</option><option>Vidro lunar</option><option>Pele funda</option><option>Combinação</option></select></section>
+<canvas aria-label="Fita de Möbius tocável"></canvas>
+<span id="cycle" hidden><span id="phase"></span><span id="track"></span></span><span id="note">Lá0 – Dó8</span><p id="info">Desliza ao longo da fita para mudar a altura ou atravessa-a para mudar o timbre.</p></div>
+<aside id="matrix" aria-label="Mistura de materiais">
+<div class="mixTop"><strong>Materiais</strong><button id="centre" title="Equilibrar os três materiais">Centro</button></div>
+<svg id="field" viewBox="0 0 240 180" tabindex="0" role="group" aria-label="Mistura triangular. Usa as setas para mover o ponto, ou 1, 2 e 3 para escolher um material.">
+<defs>
+<linearGradient id="base"><stop stop-color="#75cdfa"/><stop offset="1" stop-color="#ee978f"/></linearGradient>
+<linearGradient id="copper" x2="0" y2="1"><stop stop-color="#ffaa69"/><stop offset="1" stop-color="#ffaa69" stop-opacity="0"/></linearGradient>
+</defs>
+<path d="M120 32L32 146H208Z" fill="url(#base)" opacity=".51"/>
+<path d="M120 32L32 146H208Z" fill="url(#copper)" stroke="#fff9" stroke-width="1.25"/>
+<path d="M98 60.5H142M76 89H164M54 117.5H186M54 117.5L76 146M76 89L120 146M98 60.5L164 146M142 60.5L76 146M164 89L120 146M186 117.5L164 146" stroke="#fff3" fill="none"/>
+<g fill="none" stroke="#fff8" stroke-dasharray="2 4" id="rays"><line x1="120" y1="32"/><line x1="32" y1="146"/><line x1="208" y1="146"/></g>
+<g text-anchor="middle" font-size="13"><g fill="#ffc297"><circle cx="120" cy="32" r="4"/><text x="120" y="16">Cobre</text></g><g fill="#acdeff"><circle cx="32" cy="146" r="4"/><text x="32" y="168">Vidro</text></g><g fill="#ffb5a7"><circle cx="208" cy="146" r="4"/><text x="208" y="168">Pele</text></g></g>
+<g id="cursorMix"><circle r="13" fill="#17181a66" stroke="#fff9"/><circle r="6" fill="white" stroke="#141414" stroke-width="2"/></g>
+</svg>
+<div id="weights"><button aria-label="Só cobre"></button><button aria-label="Só vidro"></button><button aria-label="Só pele"></button></div>
+<div class="power"><label for="couple">Acoplamento <output id="coupleVal">55 %</output></label><input id="couple" type="range" min="0" max="100" value="55"></div>
+</aside>
+</div><article id="params"></article><details id="granular"><summary>Síntese granular <span id="grainLabel">0 %</span></summary><div id="grainControls"><div><label for="g0">Grãos<output>0 %</output></label><input id="g0" type="range" min="0" max="100" value="0"></div><div><label for="g1">Densidade<output>27/s</output></label><input id="g1" type="range" min="4" max="64" value="27"></div><div><label for="g2">Duração<output>105 ms</output></label><input id="g2" type="range" min="25" max="240" value="105"></div><div><label for="g3">Dispersão<output>38 %</output></label><input id="g3" type="range" min="0" max="100" value="38"></div><div><label for="g4">Espaço<output>65 %</output></label><input id="g4" type="range" min="0" max="100" value="65"></div><div><label for="g5">Desafinação<output>12 %</output></label><input id="g5" type="range" min="0" max="100" value="12"></div></div><p>Aumenta Grãos e mantém uma nota. A Torção da fita acentua a fragmentação do som.</p></details><template id="symControl"><div><label for="sym">Simpatia <output id="symValue">55 %</output></label><input id="sym" aria-label="Ressonância simpática" type="range" min="0" max="100" value="55"></div></template>
+<section id="rangebar"><button id="down" aria-label="Descer uma oitava">− 8ª</button><button id="up" aria-label="Subir uma oitava">+ 8ª</button><select id="span" aria-label="Extensão do teclado"><option value="1">1 oitava</option><option selected value="2">2 oitavas</option><option value="3">3 oitavas</option><option value="8">88 teclas</option></select><label><input id="reg" aria-label="Registo da fita e do teclado" type="range" min="0" max="6" value="3"><output id="bounds"></output></label><button id="damp">Abafar ␣</button></section>
+<nav aria-label="Piano"></nav>
+<div id="studio">
+<div class="studioTitle"><h2>Produção musical</h2><span id="tempoText">120 BPM</span></div>
+<div class="switches" role="group" aria-label="Produção musical">
+<button aria-controls="timing" aria-pressed="true">Tempo</button>
+<button aria-controls="sounds" aria-pressed="false">Os meus sons</button>
+<button aria-controls="capture" aria-pressed="false">Gravação</button>
+<button aria-controls="devices" aria-pressed="false">MIDI</button>
+</div>
+<div id="timing" class="page">
+<div class="split">
+<div><h3>Andamento</h3>
+<div class="line"><div class="step"><button id="slower" aria-label="Diminuir andamento">−</button><input id="tempo" type="number" min="40" max="240" value="120" inputmode="numeric" aria-label="Andamento em BPM"><span>BPM</span><button id="faster" aria-label="Aumentar andamento">+</button></div><button id="tap">Marcar tempo</button></div>
+<p id="tapHelp" role="status">Toca várias vezes em «Marcar tempo» ao ritmo que queres.</p></div>
+<div><h3>Duração de uma volta</h3>
+<div class="line"><select id="beat" aria-label="Duração de uma volta">
+<option value="0">Livre</option><option value=".5">Colcheia · ½ tempo</option><option value="1">Semínima · 1 tempo</option><option value="1.5">Semínima pontuada · 1½ tempos</option><option value="2">Mínima · 2 tempos</option><option value="4">Semibreve · 4 tempos</option></select><output id="lapTime"></output></div>
+<p id="beatHelp"></p></div>
+</div>
+</div>
+<div id="sounds" class="page" hidden>
+<div class="split"><div><h3>Guardar o som atual</h3>
+<div class="line"><input id="patchName" maxlength="42" aria-label="Nome do som" placeholder="Ex. Vidro suspenso"><button class="accent" id="storePatch">Guardar som</button></div>
+<p>Guarda a mistura, os efeitos e o andamento neste navegador.</p></div>
+<div><h3>Voltar a um som</h3><div class="line"><select id="patches" aria-label="Sons guardados"></select><button id="loadPatch">Aplicar</button></div>
+<p id="soundHelp">Quando guardares um som, podes escolhê-lo aqui.</p></div></div>
+<div id="feedback" role="status"></div>
+<details><summary>Usar o som noutro dispositivo</summary><p>Descarrega as definições do som atual e abre o ficheiro JSON no outro dispositivo.</p>
+<div class="line"><button id="exportPatch">Descarregar definições</button><button id="importPatch">Abrir definições</button><input id="patchFile" type="file" accept=".json,application/json" hidden></div></details>
+</div>
+<div id="capture" class="page" hidden>
+<div class="line"><button class="accent" id="recordHere">● Gravar</button><output id="counter">00:00 / 01:00</output><span id="takeState" role="status">Pronto para gravar</span></div>
+<p id="recordHelp">Prime Gravar, toca e prime Parar. A gravação começa na primeira nota e inclui os movimentos da fita e dos controlos.</p>
+<div id="listen" hidden>
+<div class="takeHead"><b id="takeName"></b><span id="takeInfo"></span></div>
+<audio controls preload="metadata" aria-label="Ouvir gravação"></audio>
+<div class="line" id="transferActions"><button id="waveHere">Transferir WAV</button><a hidden id="midSave" download="Mobius-Jess.mid">Transferir MIDI</a><button id="fileSave" hidden>Guardar como…</button><button id="shareTake" hidden>Partilhar WAV</button><a id="zipTake" hidden>Transferir ZIP</a></div>
+<small role="status" id="transferHint"></small>
+<details id="backup"><summary>Cópia no navegador</summary>
+<p>Guarda uma cópia local antes de saíres. Substitui apenas a cópia anterior neste navegador. Limpar os dados do site também apaga a cópia.</p>
+<button id="keepTake">Guardar cópia</button> <span id="localActions" hidden><button id="restoreTake">Recuperar cópia</button> <button id="clearTake">Apagar cópia</button></span>
+</details></div>
+
+</div>
+<div id="devices" class="page" hidden>
+<h3>Tocar com um teclado MIDI</h3>
+<div class="line"><button class="accent" id="midi">Ligar MIDI</button><span id="midiState" role="status">Sem ligação</span></div>
+<p>Liga o teclado ao dispositivo e autoriza o acesso quando o navegador pedir. Podes tocar e gravar no ecrã sem esta ligação.</p>
+<details><summary>Sincronização e expressão por nota</summary>
+<label><input type="checkbox" id="clock"> Seguir o relógio MIDI</label>
+<p>Recebe o andamento do teu programa de produção. Em Tempo, escolhe uma figura musical para sincronizar a volta.</p>
+<label><input type="checkbox" id="mpe"> Ativar MPE</label>
+<p>Para controladores com expressão por nota. Usa a zona inferior, com variação de altura de ±48 meios-tons, pressão de canal e CC74.</p>
+</details>
+<details><summary>Automação no programa de produção</summary>
+<p>O MIDI regista notas, dinâmica e gestos. Associa os números de controlador (CC) aos parâmetros do instrumento de destino.</p>
+<table><tbody><tr><th>CC 20–23</th><td>Torção, Volta, Dureza e Ressonância</td></tr><tr><th>CC 24–26</th><td>Cobre, Vidro e Pele</td></tr><tr><th>CC 27–29</th><td>Acoplamento, Simpatia e Volume</td></tr><tr><th>CC 102–107</th><td>Grãos, Densidade, Duração, Dispersão, Espaço e Desafinação</td></tr></tbody></table>
+</details></div>
+</div>
+<footer><button id="recover" title="Reinicia o áudio em modo compatível">Reativar som</button><span id="status"></span><span>VOL <input aria-label="Volume" id="vol" type="range" value="60" style="width:85px;vertical-align:middle"></span></footer>
+<details><summary>Como tocar e gravar</summary><p><b>Simpatia</b> controla a ressonância simpática. Mantém Dó3 premido e toca Sol3 ou Dó4. Um ponto luminoso indica a tecla que responde aos harmónicos partilhados. Experimenta comparar com 0 %.</p>Arrasta o ponto do triângulo. Nos vértices ouves um material, nas arestas dois e no interior os três. Centro equilibra os três. As percentagens indicam a proporção de cada material. Toca numa percentagem para o isolar. Com Acoplamento a zero ouves a mistura direta. Ao aumentar o valor, cada material excita as ressonâncias dos restantes. Podes mover o ponto enquanto sustentas uma tecla e gravar o gesto. Usa as setas com o triângulo selecionado.<br><br>Escolhe a extensão visível e usa − 8ª / + 8ª ou o cursor para mudar de registo. A fita acompanha o registo, incluindo os meios-tons. A vista de 88 teclas é mais fácil de usar num ecrã largo. Para fazer um glissando, mantém o botão do rato premido e desliza pelo teclado, ou arrasta o dedo. Em baixo tocas só as teclas brancas. Em cima passas também pelas pretas.<br><br>Na parte inferior de cada tecla o golpe é suave e na parte superior é forte. Na fita, toca brevemente para um ataque ou mantém o contacto para sustentar. Desliza ao longo da fita para um glissando contínuo, atravessa a largura para mudar o brilho e desenha pequenos círculos para modular o som. Com dois dedos, afasta ou aproxima os pontos de contacto para aumentar ou reduzir a tensão até dois meios-tons. A pressão da caneta controla a dinâmica. Podes usar o outro dedo no triângulo enquanto tocas.<br><br>No computador usa A W S E D F T G Y H U J K para uma oitava cromática a partir da primeira tecla visível (Dó4 na vista completa). Z e X mudam o registo. A barra de espaços abafa as notas. O MIDI aceita as 88 notas independentemente do registo visível.<br><br>A fita mantém a meia-volta de Möbius. Torção acentua as dobras e a mudança de timbre após o ataque. Volta controla o tempo que a luz demora a percorrer a fita. Dureza estreita a superfície e torna o reflexo mais metálico. Ressonância prolonga o rasto luminoso e o som. Ao ajustar Volta ou Ressonância, a luz mostra o efeito sem tocar uma nota. Mantém uma tecla premida para sustentar a nota e ajusta os controlos enquanto ela soa. Uma volta leva o ponto ao lado oposto da linha central e realça os parciais. A segunda devolve o ponto e o equilíbrio sonoro à origem. A Torção controla a profundidade da transformação. Volta define o tempo de um percurso. Na linha central da fita, o ponto regressa após uma volta e a inversão sonora desaparece. A dureza altera o brilho e a ressonância controla o corpo da nota e a duração depois de soltares a tecla. A fita mantém o ataque percussivo. Cada ataque parte de uma gravação. A síntese prolonga as ressonâncias do material. No cobre, os parciais oscilam. No vidro, o brilho cresce depois do ataque. Na pele, o golpe começa ligeiramente acima da nota e assenta rapidamente. Quanto mais forte tocares, mais curto e brilhante é o contacto inicial. Na fita, aproxima o toque do bordo para realçar os parciais. A Dureza também regula esse brilho.<br><br>Para gravar, prime Gravar, toca e prime Parar. No topo, escolhe Transferir WAV ou abre Ouvir e guardar para aceder a MIDI e ZIP. Se o navegador permitir, usa Guardar como… ou Partilhar WAV para escolher o destino. O WAV começa no primeiro golpe e inclui a ressonância final. Máximo de 60 segundos de interpretação. O MIDI depende do navegador e da autorização de acesso.</details><details><summary>Créditos</summary><p><b>Jess</b> · criação do MÖBIUS, conceção sonora e gravação das fontes originais do projeto.</p><p>Cobre suspenso · Vidro lunar · Pele funda</p></details></main>
+<script defer src="timbres-1.js"></script>
+<script defer src="timbres-2.js"></script>
+<script defer src="timbres-3.js"></script>
+
+
+<script defer src="cor-0.js"></script>
+<script defer src="cor-1.js"></script>
+<script defer src="cor-2.js"></script>
+<script defer src="contactos.js"></script>
+<script defer src="motor20.js"></script><script defer src="instrumento.js?v=25"></script></html>
